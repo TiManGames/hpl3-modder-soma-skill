@@ -25,6 +25,10 @@ Follow this workflow every time.
 - Base script answers on local source files first.
 - Match function names and parameter usage to local API definitions.
 - Keep naming and callback patterns consistent with nearby map scripts.
+- When creating a custom area or entity type, complete both runtime and editor registration:
+  - For custom area types, add the `.hps` area script, register a matching `<AreaType>` in the mod's `config/EntityTypes.cfg`, and add a matching editor class in `editor/userclasses/AreaClasses.def` so the Level Editor can display and place it.
+  - For custom entity, prop, agent, or critter types, add the script/model setup, register the matching type in the mod's `config/EntityTypes.cfg`, and update the appropriate editor user class definition, usually `editor/userclasses/EntityClasses.def`, so the editor can display and place it.
+  - Keep the type name, script file, script class, editor class name, and map-side `AreaType`/entity type values exactly aligned. If the mod has no `config/EntityTypes.cfg`, create a mod-local copy based on the stock `config/EntityTypes.cfg` and edit that copy.
 - When the user asks for a module or reusable cross-map behavior, follow the user-module workflow instead of putting the behavior in a map script:
   - Read `references/wiki/HPL3/Scripting/User Modules Overview.md` and relevant stock files under `script/modules/`, `script/helpers/`, and `config/Modules.cfg`.
   - Put runtime behavior in a module script, conventionally `script/modules/*Handler.hps`, using `iScrUserModule` and `iScrUserModule_Interface`.
