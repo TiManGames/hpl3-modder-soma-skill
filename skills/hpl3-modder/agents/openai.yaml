@@ -1,0 +1,7 @@
+interface:
+  display_name: "HPL2 Modder"
+  short_description: "HPL2 scripting, behavior tracing, and wiki-first modding guidance"
+  default_prompt: "Use $hpl2-modder to build or debug an HPL2 mod task, tracing map and script behavior before editing."
+
+policy:
+  allow_implicit_invocation: true
